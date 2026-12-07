@@ -7,7 +7,7 @@
 ## 📋 CONFIGURAÇÃO
 
 **Local:** Porta 3500 → http://localhost/barbear-ia/  
-**Produção:** http://129.153.86.168/barbear-ia/
+**Produção:** https://barbear.me/
 
 ## 🚀 DEPLOY
 
@@ -28,5 +28,5 @@ cd /mnt/c/Users/SP-MGUELFI/Projetos
 
 ## 🔗 LINKS
 
-- Produção: http://129.153.86.168/barbear-ia/
+- Produção: https://barbear.me/
 - Docs Central: /Projetos/PROMPT_MESTRE.md

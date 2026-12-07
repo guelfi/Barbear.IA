@@ -7,7 +7,7 @@
 #   ./scripts/db-sync.sh push            # local → OCI (exige CONFIRM=yes)
 #
 # Variáveis opcionais:
-#   OCI_HOST=ubuntu@129.153.86.168
+#   OCI_HOST=ubuntu@<OCI_HOST>
 #   OCI_SSH_KEY=/home/guelfi/Projetos/oci-key-2026-07-29
 #   LOCAL_COMPOSE=docker-compose.local.yml
 #   PG_CONTAINER=barbear-ia-postgres
@@ -19,7 +19,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 
-OCI_HOST="${OCI_HOST:-ubuntu@129.153.86.168}"
+OCI_HOST="${OCI_HOST:-ubuntu@<OCI_HOST>}"
 OCI_SSH_KEY="${OCI_SSH_KEY:-/home/guelfi/Projetos/oci-key-2026-07-29}"
 LOCAL_COMPOSE="${LOCAL_COMPOSE:-docker-compose.local.yml}"
 PG_CONTAINER="${PG_CONTAINER:-barbear-ia-postgres}"

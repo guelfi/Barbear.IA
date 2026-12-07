@@ -14,13 +14,13 @@ Produção OCI **estável** em **https://barbear.me** (stack front + API + Postg
 | API | https://barbear.me/api/v1/ | |
 | Swagger | https://barbear.me/swagger/index.html | |
 | Local (paridade) | http://192.168.15.119/barbear-ia/ | `docker-compose.local.yml` (base `/barbear-ia/`) |
-| Legado | http://129.153.86.168/barbear-ia/ | URL antiga por IP; não usar como canônica |
+| Legado | https://barbear.me/ | URL antiga por IP; não usar como canônica |
 
 ## Verificação (2026-10-28)
 
 | Check | Resultado |
 |-------|-----------|
-| SSH com `oci-barbear-ia-20261023` (`ubuntu@129.153.86.168`) | OK |
+| SSH com `oci-barbear-ia-20261023` (`ubuntu@<OCI_HOST>`) | OK |
 | OCI `/var/www/Barbear.IA` | `07f672a` ≡ `origin/main` (0/0) |
 | CD manual (`deploy-oci.yml`, `workflow_dispatch`) | Sucesso (validate 3s + deploy 3m43s) |
 | Containers | frontend/API/Postgres `healthy`; Redis `Up` (sem healthcheck) |
@@ -52,7 +52,7 @@ Produção OCI **estável** em **https://barbear.me** (stack front + API + Postg
 
 | Item | Valor |
 |------|--------|
-| SSH | `ssh -i /home/guelfi/Projetos/oci-deploy-keys/oci-barbear-ia-20261023 -o IdentitiesOnly=yes ubuntu@129.153.86.168` (chave por projeto; a antiga `oci-key-2026-07-29` foi substituída) |
+| SSH | `ssh -i /home/guelfi/Projetos/oci-deploy-keys/oci-barbear-ia-20261023 -o IdentitiesOnly=yes ubuntu@<OCI_HOST>` (chave por projeto; a antiga `oci-key-2026-07-29` foi substituída) |
 | Sync DB | `./scripts/db-sync.sh status\|pull\|push` — default **OCI → local** (`pull`); `push` exige `CONFIRM=yes` |
 | Repo servidor | `/var/www/Barbear.IA` @ `main` (`8e160b5`) |
 | Compose OCI | `docker-compose.yml` (front+api+postgres+redis) |
@@ -203,7 +203,7 @@ docker compose -f docker-compose.local.yml up -d --build
 # ./scripts/db-sync.sh push   # só com CONFIRM=yes
 
 # SSH OCI
-ssh -i /home/guelfi/Projetos/oci-deploy-keys/oci-barbear-ia-20261023 -o IdentitiesOnly=yes ubuntu@129.153.86.168
+ssh -i /home/guelfi/Projetos/oci-deploy-keys/oci-barbear-ia-20261023 -o IdentitiesOnly=yes ubuntu@<OCI_HOST>
 
 # OCI (no servidor)
 cd /var/www/Barbear.IA

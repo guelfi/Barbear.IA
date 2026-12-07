@@ -2,7 +2,7 @@
 # Acesso via nginx-local / nginx-proxy:
 #   http://192.168.15.119/barbear-ia/swagger/index.html
 #   http://192.168.15.119/barbear-ia/api/v1/...
-#   http://129.153.86.168/barbear-ia/swagger/index.html
+#   https://barbear.me/swagger/index.html
 #
 # Uso:
 #   cd backend && docker compose up -d --build
