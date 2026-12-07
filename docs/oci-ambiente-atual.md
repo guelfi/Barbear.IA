@@ -1,8 +1,8 @@
 # Ambiente OCI atual — Barbear.IA
 
 **Inspecionado em:** 2026-08-01 (via SSH)  
-**Host:** `vmoracleguelfi` · `ubuntu@129.153.86.168`  
-**Acesso SSH (ops):** `ssh -i /home/guelfi/Projetos/oci-deploy-keys/oci-barbear-ia-20261023 -o IdentitiesOnly=yes ubuntu@129.153.86.168`  
+**Host:** `vmoracleguelfi` · `ubuntu@<OCI_HOST>`  
+**Acesso SSH (ops):** `ssh -i /home/guelfi/Projetos/oci-deploy-keys/oci-barbear-ia-20261023 -o IdentitiesOnly=yes ubuntu@<OCI_HOST>`  
 **Chave:** manter fora do git (já coberta por `.gitignore` no servidor / local).
 
 > Este documento descreve o que está **rodando hoje**. Não inclui API keys nem secrets.
@@ -133,7 +133,7 @@ Não use `localhost:3500` — a porta não é publicada de propósito (igual à 
 
 ```bash
 # SSH
-ssh -i /home/guelfi/Projetos/oci-deploy-keys/oci-barbear-ia-20261023 -o IdentitiesOnly=yes ubuntu@129.153.86.168
+ssh -i /home/guelfi/Projetos/oci-deploy-keys/oci-barbear-ia-20261023 -o IdentitiesOnly=yes ubuntu@<OCI_HOST>
 
 # Status frontend
 sudo docker ps --filter name=barbear-ia-frontend

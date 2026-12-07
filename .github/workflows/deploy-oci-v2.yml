@@ -1,0 +1,64 @@
+name: Deploy OCI v2 (GHCR + ARM64 + dry_run)
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      confirmation_value:
+        description: 'Digite YES para confirmar o deploy na OCI (ignorado em dry_run)'
+        required: false
+        default: ''
+      dry_run:
+        description: 'Apenas testar build ARM64 + Trivy sem publicar nem acessar a OCI'
+        type: boolean
+        required: false
+        default: true
+      rollback_only:
+        description: 'Executar apenas rollback para o digest anterior na OCI'
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  deploy:
+    uses: guelfi/oci-workflows/.github/workflows/deploy-compose.yml@b333bb1c677322dfd4e28f28015090d03c873794 # v1
+    with:
+      project_name: barbearia
+      platform: linux/arm64
+      require_confirmation: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run == false && inputs.rollback_only == false }}
+      confirmation_value: ${{ inputs.confirmation_value || '' }}
+      dry_run: ${{ github.event_name == 'pull_request' || inputs.dry_run }}
+      rollback_only: ${{ github.event_name == 'workflow_dispatch' && inputs.rollback_only || false }}
+      trivy_severity: 'HIGH,CRITICAL'
+      trivy_ignore_unfixed: false
+      environment_name: production
+      smoke_urls_json: '["https://barbear.me","https://www.barbear.me"]'
+      services_json: >-
+        [
+          {
+            "env_var": "IMAGE_FRONTEND",
+            "image": "ghcr.io/guelfi/barbear-ia-frontend",
+            "context": ".",
+            "dockerfile": "Dockerfile",
+            "target": "",
+            "build_args": ["VITE_BASE_PATH=/", "VITE_API_URL=https://barbear.me/api/v1"]
+          },
+          {
+            "env_var": "IMAGE_API",
+            "image": "ghcr.io/guelfi/barbear-ia-api",
+            "context": "backend",
+            "dockerfile": "backend/Dockerfile",
+            "target": "",
+            "build_args": []
+          }
+        ]
+    secrets:
+      SSH_HOST: ${{ secrets.OCI_HOST }}
+      SSH_USER: ${{ secrets.OCI_USERNAME }}
+      SSH_PRIVATE_KEY: ${{ secrets.OCI_SSH_KEY }}
+      SSH_HOST_KEY: ${{ secrets.SSH_HOST_KEY }}

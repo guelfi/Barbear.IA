@@ -23,7 +23,7 @@
 | Swagger | https://barbear.me/swagger/index.html | |
 | Local | http://192.168.15.119/barbear-ia/ | `docker-compose.local.yml` |
 
-**SSH:** `ssh -i /home/guelfi/Projetos/oci-deploy-keys/oci-barbear-ia-20261023 -o IdentitiesOnly=yes ubuntu@129.153.86.168`
+**SSH:** `ssh -i /home/guelfi/Projetos/oci-deploy-keys/oci-barbear-ia-20261023 -o IdentitiesOnly=yes ubuntu@<OCI_HOST>`
 **CD manual:** `gh workflow run deploy-oci.yml --ref main -f confirm_deploy=YES`
 **DB sync:** `./scripts/db-sync.sh status|pull|push`
 

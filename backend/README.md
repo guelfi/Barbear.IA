@@ -11,7 +11,7 @@ Tudo passa pelo nginx (`nginx-local` / `nginx-proxy`):
 | Frontend | `http://192.168.15.119/barbear-ia/` |
 | Swagger | `http://192.168.15.119/barbear-ia/swagger/index.html` |
 | API | `http://192.168.15.119/barbear-ia/api/v1/...` |
-| OCI (IP) | `http://129.153.86.168/barbear-ia/swagger/index.html` |
+| OCI (IP) | `https://barbear.me/swagger/index.html` |
 
 ## Subir local
 

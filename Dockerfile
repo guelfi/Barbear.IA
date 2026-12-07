@@ -1,5 +1,5 @@
-# Build stage
-FROM node:18-alpine AS builder
+# Build stage — cross-compile from host arch to linux/arm64
+FROM --platform=$BUILDPLATFORM node:22-alpine AS builder
 
 WORKDIR /app
 
@@ -17,10 +17,9 @@ RUN echo "📦 Removendo package-lock.json e usando npm install limpo" && \
 # Copy source code
 COPY . .
 
-# Opcional: API real via proxy nginx (ex.: http://192.168.15.119/barbear-ia/api/v1)
-ARG VITE_BASE_PATH=/barbear-ia/
+ARG VITE_BASE_PATH=/
 ENV VITE_BASE_PATH=$VITE_BASE_PATH
-ARG VITE_API_URL=
+ARG VITE_API_URL=https://barbear.me/api/v1
 ENV VITE_API_URL=$VITE_API_URL
 
 # Build the application with debug info
@@ -31,8 +30,15 @@ RUN echo "🏗️ Iniciando build de produção..." && \
     echo "📄 Conteúdo do index.html:" && \
     head -20 build/index.html
 
-# Production stage
-FROM nginx:alpine
+# Production stage — pinned slim alpine nginx for ARM64 + CVE baseline
+FROM nginx:1.30.8-alpine3.24-slim@sha256:e9eaa7298465eab06d618c51556fdcf3fb5061f9ff40bd28ee898fbd7ee7f900 AS final
+
+# Preserve nginx configs across apk upgrade (security patches without wiping /etc/nginx)
+RUN cp -a /etc/nginx /tmp/nginx-orig \
+    && apk upgrade --no-cache \
+    && rm -rf /etc/nginx \
+    && mv /tmp/nginx-orig /etc/nginx \
+    && mkdir -p /run/nginx
 
 # Copy built application (Vite builds to 'build' directory)
 COPY --from=builder /app/build /usr/share/nginx/html

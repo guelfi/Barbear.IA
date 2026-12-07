@@ -124,8 +124,8 @@ Inventário completo: [`oci-ambiente-atual.md`](./oci-ambiente-atual.md) (inspe�
 
 | Item | Valor / nota |
 |------|----------------|
-| SSH (VM) | `ssh -i /home/guelfi/Projetos/oci-key-2026-07-29 ubuntu@129.153.86.168` |
-| Host | `vmoracleguelfi` · IP `129.153.86.168` |
+| SSH (VM) | `ssh -i /home/guelfi/Projetos/oci-key-2026-07-29 ubuntu@<OCI_HOST>` |
+| Host | `vmoracleguelfi` · IP `<OCI_HOST>` |
 | Proxy público | Container `nginx-proxy` (:80/:443), rede `www_projetos-net` |
 | Front Barbear | `https://batuara.org.br/barbear-ia/` → `barbear-ia-frontend:80` |
 | Código no servidor | `/var/www/Barbear.IA` (`main`) |
@@ -356,7 +356,7 @@ Cada épico tem: escopo, entregáveis, dependências, critérios de aceite (temp
 **Paths públicos:** `/barbear-ia/` · `/barbear-ia/api/` · `/barbear-ia/swagger/` (não `/barbear-ia-api/`)
 
 **Entregáveis**
-- [x] `VITE_API_URL` apontando para API real (prod: `http://129.153.86.168/barbear-ia/api/v1`)
+- [x] `VITE_API_URL` apontando para API real (prod: `https://barbear.me/api/v1`)
 - [x] Front sem mock; client HTTP (`src/api/http.ts`)
 - [x] Deploy OCI API + Postgres + Redis + nginx (`deploy-oci.yml` + `deploy/apply-nginx-barbear-ia.py`)
 - [ ] Remover `ProductionDebugPanel` / resíduos cosméticos
