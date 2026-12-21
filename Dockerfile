@@ -34,7 +34,10 @@ RUN echo "🏗️ Iniciando build de produção..." && \
 FROM nginx:1.30.8-alpine3.24-slim@sha256:e9eaa7298465eab06d618c51556fdcf3fb5061f9ff40bd28ee898fbd7ee7f900 AS final
 
 # Preserve nginx configs across apk upgrade (security patches without wiping /etc/nginx)
-RUN cp -a /etc/nginx /tmp/nginx-orig \
+# Mude APK_REFRESH para forçar novo apk upgrade quando o cache de build segurar pacotes vulneráveis
+ARG APK_REFRESH=2026-12-21
+RUN echo "apk refresh: ${APK_REFRESH}" \
+    && cp -a /etc/nginx /tmp/nginx-orig \
     && apk upgrade --no-cache \
     && rm -rf /etc/nginx \
     && mv /tmp/nginx-orig /etc/nginx \
